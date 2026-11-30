@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hindi-english-bpe"
+version = "0.1.0"
+description = "Byte-Level BPE Tokenizers for Devanagari Hindi and English"
+requires-python = ">=3.9"
+dependencies = [
+    "regex",
+]
+
+[project.optional-dependencies]
+train = [
+    "datasets",
+    "requests",
+    "aiohttp",
+]
+
+[tool.setuptools.packages.find]
+include = ["hindi_bpe*", "english_bpe*", "bilingual_bpe*"]
+
+[tool.setuptools.package-data]
+hindi_bpe = ["pretrained/*.json"]
+english_bpe = ["pretrained/*.json"]
+bilingual_bpe = ["pretrained/*.json", "pretrained/en/*.json", "pretrained/hi/*.json"]

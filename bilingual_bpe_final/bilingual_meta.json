@@ -1,0 +1,15 @@
+{
+  "version": "1.0",
+  "type": "HindiEnglishUnifiedBPE",
+  "vocab_size": 63738,
+  "base_offset": 262,
+  "hi_id_shift": 31738,
+  "special_tokens": {
+    "<pad>": 256,
+    "<unk>": 257,
+    "<s>": 258,
+    "</s>": 259,
+    "<mask>": 260,
+    "<sep>": 261
+  }
+}

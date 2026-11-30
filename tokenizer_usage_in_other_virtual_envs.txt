@@ -1,0 +1,51 @@
+
+Step 1: Ensure pretrained/tokenizer.json Is Included as Package Data
+
+[tool.setuptools.packages.find]
+include = ["hindi_bpe*"]
+
+[tool.setuptools.package-data]
+hindi_bpe = ["pretrained/*.json"]
+
+Step 2: Install the Package into the New Virtual Environment
+# 1. Activate your new virtual environment
+source /path/to/new_venv/bin/activate
+
+# 2. Install from your tokenizer project folder:
+# Use editable mode (-e) if developing locally on the same machine:
+pip install -e /home/pd/projects/tokenizer
+
+# OR standard install (or build a .whl with `pip wheel .`) if deploying cleanly:
+pip install /home/pd/projects/tokenizer
+
+
+Step 3: Load & Use Anywhere in Your New Environment
+from hindi_bpe import HindiBPETokenizer
+
+tok = HindiBPETokenizer.from_pretrained()
+
+ids = tok.encode("भारत एक विशाल देश है।", add_bos=True, add_eos=True)
+text = tok.decode(ids, skip_special_tokens=True)
+
+
+AFTER CREATING ENGLISG BPE TOKENIZER VERIFY USING FOLLWOING CODE
+
+
+Quick Verification Command
+
+After creating english_bpe/__init__.py and english_bpe/englishBPE_tokenizer.py, run this in ~/projects/tokenizer/:
+bash
+pip install -e . --no-build-isolation --no-deps
+python -c "from hindi_bpe import HindiBPETokenizer; from english_bpe import EnglishBPETokenizer; print('Both packages ready!')"
+
+
+
+BILINGUAL BPE TOKENIZER
+
+4. Register in Your Environment
+
+Run this once inside ~/projects/tokenizer/:
+bash
+pip install -e . --no-build-isolation --no-deps
+
+Afterward, you can import from bilingual_bpe import HindiEnglishBPETokenizer anywhere in your virtual environment (or any new virtual environment you install ~/projects/tokenizer into).
