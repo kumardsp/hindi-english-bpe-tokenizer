@@ -57,7 +57,8 @@ Because all pretrained vocabulary and merge files (`pretrained/*.json`) are bund
 
 #### Option A: Install Directly from GitHub
 ```bash
-pip install git+https://github.com
+pip install git+https://github.com/kumardsp/hindi-english-bpe-tokenizer
+
 ```
 
 #### Option B: Local Editable Install (Ubuntu / VSCode Development)
