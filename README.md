@@ -102,4 +102,4 @@ sample = bilingual_tok.encode_hi_to_en_pair(
 
 ---
 
-*Architected & engineered by **Kumar** — Principal AI, Data Science & Data Architecture Consultant (`pksd@gmail.com`).*
+*Architected & engineered by **Kumardsp** — Principal AI, Data Science & Data Architecture Consultant (`pksd@gmail.com`).*
